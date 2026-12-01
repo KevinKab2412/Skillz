@@ -18,7 +18,7 @@
     "intro": "Purpose: undo a deletion. Operational principle: delete → restore brings it back; delete → empty removes it for good. Every beat is a request recorded while <code>store/tests.py</code> ran; every row is the real <code>Item</code> row after it.",
     "kicker": "concept · trash",
     "headline": "Deleting moves a file to the trash. Emptying deletes it.",
-    "divider": "OTHER RECORDED TESTS · EMPTYING, AND THE SPACE TRAP",
+    "divider": "OTHER RECORDED TESTS · EMPTYING, AND SOMETHING TO CONSIDER ABOUT SPACE",
     "actors": [
       {"id": "you", "name": "you", "sub": "test client"},
       {"id": "app", "name": "files app", "sub": "views · Item table"}
@@ -46,7 +46,7 @@
       {"test": "test_deleted_item_can_be_restored", "step": 4, "caption": "Restore clears the mark. The deletion is undone."},
       {"test": "test_emptying_the_trash_removes_items_for_good", "step": 4, "caption": "Emptying removes trashed rows for good.", "trap": true},
       {"test": "test_emptying_the_trash_removes_items_for_good", "step": 5, "caption": "Now restore has nothing to bring back: 404.", "trap": true},
-      {"test": "test_deleting_does_not_free_space_until_the_trash_is_emptied", "step": 3, "caption": "Trap: deleting freed no space. The trashed file still counts.", "trap": true},
+      {"test": "test_deleting_does_not_free_space_until_the_trash_is_emptied", "step": 3, "caption": "Something to consider: deleting freed no space. The trashed file still counts.", "trap": true},
       {"test": "test_deleting_does_not_free_space_until_the_trash_is_emptied", "step": 5, "caption": "Only emptying the trash frees the space.", "trap": true}
     ]
   },
@@ -62,7 +62,7 @@
       ["It was copied into a separate trash table.", false, "There is one Item table; the trash is a mark on the row."],
       ["Its size was set to zero.", false, "Size is unchanged; usage still counts it."]]},
     {"q": "You delete a 4,000-byte movie to make space. What does usage say?", "tag": "from the recording", "options": [
-      ["0: deleting frees the space.", false, "That's the trap. Trashed items still count until the trash is emptied."],
+      ["0: deleting frees the space.", false, "Something to consider: trashed items still count until the trash is emptied."],
       ["4000: the movie still counts until you empty the trash.", true, "test_deleting_does_not_free_space_until_the_trash_is_emptied."],
       ["2000: half is kept for undo.", false, "Usage sums sizes of every row, trashed or not."],
       ["It depends on whether you listed your files first.", false, "Listing doesn't change state."]]},

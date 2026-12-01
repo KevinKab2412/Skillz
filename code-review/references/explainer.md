@@ -60,7 +60,7 @@ honour that and tighten the background accordingly.
 [`explain`](../../explain/SKILL.md) skill via the
 Skill tool** — it is the source of truth for *how* to explain: lead with the why and the missing
 premise, spell out every acronym and domain term on first use, reach for a concrete example before any
-abstraction, and name the trap a newcomer would form. Author the sections below from what it produces.
+abstraction, and name something to consider: the misconception a newcomer would form. Author the sections below from what it produces.
 The five-question quiz in Step 3 stands in for its interactive probe, so when you're packaging the
 durable artifact you don't block on the back-and-forth — the quiz is the comprehension check.
 

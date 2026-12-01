@@ -28,7 +28,7 @@ the explanation, and keep the familiar concept as a one-line "familiar as…".
 | operational principle | the order of the beats |
 | synchronization (A acts → B acts) | a visible wire, or the same coral on both ends |
 | dependence | the order concepts are explained in (never explain upvote before post) |
-| misconception | the trap beat: the reader's likely wrong concept next to the real one, stopping where they split |
+| misconception | the something-to-consider beat: the reader's likely wrong concept next to the real one, stopping where they split |
 
 ## The rules
 
@@ -41,7 +41,7 @@ the explanation, and keep the familiar concept as a one-line "familiar as…".
 | **Develop, don't freeze** | Each beat enters, develops, then settles: action first, emphasis last, then a short hold. Never put everything up at t = 0 and wait. |
 | **One coral moment per beat** | Coral marks *what is changing now*: a marker swipe, a ring, a glowing segment, the linked line of code. Everything else is ink, cream and tile. |
 | **Small concrete values** | 4 orders, 19.99, `2026-10-01`. Real-looking numbers you can check by eye. A visual that says "N rows" teaches nothing. |
-| **Show the trap** | One beat shows the reader's likely wrong concept failing where the real one holds (trash: deleting frees no space until you empty it; dbt: the raw table is still there). The library card's `misconception` is the starting point. |
+| **Show something to consider** | One beat shows the reader's likely wrong concept failing where the real one holds (trash: deleting frees no space until you empty it; dbt: the raw table is still there). The library card's `misconception` is the starting point. |
 | **Code beat, then behaviour beat** | Show the line, then show what it does, linked by the same coral. Code alone reads flat. |
 
 ## The look (code-editorial tokens, defined in `kit.css`)

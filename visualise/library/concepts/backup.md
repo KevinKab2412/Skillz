@@ -8,7 +8,7 @@ op: save f → backup runs → later restore f as it was
 state: versions (file → time → content) · scan list
 actions: scan · upload · restore · purge
 syncs: contrast with synchronization (backups keep deletions recoverable)
-visual: A timeline per file with snapshots; restore pulls one forward. Trap: the scan-then-upload gap.
+visual: A timeline per file with snapshots; restore pulls one forward. Something to consider: the scan-then-upload gap.
 sources: Daniel Jackson, The Essence of Software (2021), ch. 2, ch. 9
 origin: seed · jackson
 tags: [concept]

@@ -57,7 +57,7 @@ Use for everything else: a pipeline, a mechanism, a before/after, a data shape c
 | 1 | an object enters; markers sweep the parts that matter |
 | 2 | camera pulls out to an overview; the stage (belt, stations) builds |
 | 3 | a copy peels off and travels while the camera tracks it; a column-by-column change |
-| 4 | the trap: pull back, ring the thing that did *not* change |
+| 4 | something to consider: pull back, ring the thing that did *not* change |
 | 5 | a row lifted out as a slip and dropped in a bin; the card shrinks |
 | 6 | two rows merge into one; layers crossfade to a new shape |
 | 7 | cut to a schematic panel over a scrim |

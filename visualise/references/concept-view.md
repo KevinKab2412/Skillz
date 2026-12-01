@@ -91,8 +91,8 @@ Projects on native ESM need `NODE_OPTIONS=--experimental-vm-modules` in front.
 
 - **Models** are where the concept's state lives (the tables you'll show). Pick 1–4. The trace keys
   each one by its short name (`Item`), which is what the view spec's `tables[].model` names.
-- **Tests** are the ones whose names are the operational principle, plus one or two that show the
-  trap. Run them first without the recorder if you're unsure they pass.
+- **Tests** are the ones whose names are the operational principle, plus one or two that show
+  something to consider. Run them first without the recorder if you're unsure they pass.
 - Every recorder logs each request (caller, method, path, params, status, response, redirect) and
   snapshots the models after it. It shortens secret-looking values (`recorders/contract.json`) and
   shows datetimes relative to the snapshot. Check `meta.failures` and `meta.warnings` before you
@@ -144,7 +144,7 @@ Keep it next to the trace. Fields:
 - **tables** turn model rows into columns. `duration` turns `+3600s` into `1 h`; `flag` picks a
   label by truthiness (`trashed_at` → "in the trash"/"your files"); `map` swaps substrings for words
   (a URL → "prod").
-- **beats** pick test steps. Keep 6–12. Put the main operational principle first and the trap beats
+- **beats** pick test steps. Keep 6–12. Put the main operational principle first and the something-to-consider beats
   last with `"trap": true`; they sit under the divider.
 - Diffs are automatic: a row is **new**, **changed** (marked in coral) or **gone** (struck through)
   compared with the previous step of the same test.

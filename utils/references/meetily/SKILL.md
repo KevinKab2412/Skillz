@@ -20,7 +20,7 @@ database without ever writing to it, finds the meeting the user means, and repor
 ## Tooling
 
 Always go through the bundled script. It copies the database (and its `-wal`/`-shm` sidecars) to a
-temp dir before opening it, which avoids two traps: opening the live file with `sqlite3 -readonly`
+temp dir before opening it, which handles two things to consider: opening the live file with `sqlite3 -readonly`
 fails with "unable to open database file", and `?immutable=1` silently skips data still in the WAL,
 so a meeting that just ended can be missing.
 

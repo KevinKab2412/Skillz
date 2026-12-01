@@ -79,7 +79,7 @@ answer to the wrong X.
   explanation stays exactly as you'd write it; the animated page opens beside it to deepen it. When
   you're running inside code-review's explain mode, leave this to code-review: it embeds the animation
   in the explainer itself.
-- **Name the trap.** Say the misconception a smart newcomer is *likely* to form here, and head it
+- **Name something to consider.** Say the misconception a smart newcomer is *likely* to form here, and head it
   off — "you'd think X, but watch: …". The wrong guess they were about to make is the most useful
   thing to pre-empt.
 - **Verify, don't confabulate.** The intern will believe you, which makes a confident wrong answer

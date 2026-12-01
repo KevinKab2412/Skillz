@@ -39,7 +39,7 @@ grep -ril "<concept>" <this-skill>/library ~/.agents/visualise/library 2>/dev/nu
 ```
 
 A card gives you the purpose, the familiar concept to explain it through, the misconception to stage
-as the trap beat, the operational principle to animate, and how it's usually drawn. If you explain a
+as the something-to-consider beat, the operational principle to animate, and how it's usually drawn. If you explain a
 concept or invent a pattern that isn't there, **add a card to the overlay** (never to this public
 repo), tagged `origin: <agent> <date> · <repo>#<PR>`. Entries go live at once; Kevin prunes later.
 
@@ -68,7 +68,7 @@ fire, say so and hand back without a file: a missing animation should read as a 
 
 1. **Storyboard first.** Write the beats as a small table: `# · caption (≤ 12 words) · what moves ·
    state after`. One idea per beat. Animate the concept's **operational principle**, and include a
-   **trap** beat: the reader's likely wrong concept, shown being wrong.
+   **something to consider** beat: the reader's likely wrong concept, shown being wrong.
 2. **Pick the template.**
    - **concept view** (a code change with runnable tests): inventory → recorded watch → play → check.
      Follow `concept-view.md`: export the change, record a trace with the recorder for its stack

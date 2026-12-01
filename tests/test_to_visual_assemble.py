@@ -50,12 +50,12 @@ class ToVisualAssembleTest(unittest.TestCase):
         before = self.out / "before.html"
         after = self.out / "after.html"
         before.write_text("<p>The idea first.</p>")
-        after.write_text("<p>The trap after.</p>")
+        after.write_text("<p>Something to consider after.</p>")
 
         html = self.build("--scene", str(SCENE), "--before", str(before), "--after", str(after))
 
         self.assertLess(html.index("The idea first."), html.index('<figure class="tv"'))
-        self.assertLess(html.index('<figure class="tv"'), html.index("The trap after."))
+        self.assertLess(html.index('<figure class="tv"'), html.index("Something to consider after."))
 
     def test_fragment_mode_emits_a_pasteable_figure_without_a_document(self):
         html = self.build("--scene", str(SCENE), "--mode", "fragment")
@@ -126,7 +126,7 @@ class ConceptViewTest(unittest.TestCase):
         for marker in ("V.inventory(", "V.trace(", "V.machine(MACHINE", "V.quiz(", 'data-composition-id="trash-concept"'):
             self.assertIn(marker, html)
         self.assertIn("recorded · test_deleted_item_can_be_restored · step 2/5", html)
-        self.assertIn("OTHER RECORDED TESTS · EMPTYING, AND THE SPACE TRAP", html)
+        self.assertIn("OTHER RECORDED TESTS · EMPTYING, AND SOMETHING TO CONSIDER ABOUT SPACE", html)
 
     def test_view_fragment_has_no_document_shell(self):
         out = Path(tempfile.mkdtemp()) / "frag.html"

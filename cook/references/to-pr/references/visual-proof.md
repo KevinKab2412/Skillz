@@ -57,7 +57,7 @@ steals screen focus from whatever else is on screen.
   the PNGs to the session scratchpad, named after what they show (`save-card-button.png`).
 - Capture only what the diff changed — one to three shots, not a tour.
 
-**Trusted clicks — the finicky-UI trap.** On React/Radix/Reflex UIs, `agent_browser_click @ref` and
+**Trusted clicks — something to consider on finicky UIs.** On React/Radix/Reflex UIs, `agent_browser_click @ref` and
 `eval`-dispatched `.click()`/`MouseEvent`s are **silently ignored** — they are untrusted
 (`isTrusted:false`) and the framework drops them, reporting success while nothing happens. For anything
 that won't respond (menus, account/tenant switchers, dialogs), use a **real coordinate click**: read

@@ -2,7 +2,7 @@
 
 Reusable concept cards and explanation patterns, so a new visual is mostly assembled, not invented.
 Read a card before storyboarding a concept: it already says what the concept is for, the misconception
-to stage as the trap beat, the operational principle to animate, and how it's usually drawn.
+to stage as the something-to-consider beat, the operational principle to animate, and how it's usually drawn.
 
 ## Two places, one library
 
@@ -36,7 +36,7 @@ it here in a commit.
 Frontmatter only, one `key: value` per line (plain text, not full YAML). `tags` is a `[a, b]` list.
 
 **Concept cards** (`kind: concept`): `name`, `purpose` (what it's for, said first), `familiar_as`
-(the known concept it's an instance of), `misconception` (the trap beat), `op` (operational
+(the known concept it's an instance of), `misconception` (the something-to-consider beat), `op` (operational
 principle: the smallest scenario that shows the purpose being fulfilled), `state`, `actions`,
 `syncs` (how it's usually composed), `visual` (how to draw it), `sources`, `origin`, `tags`.
 

@@ -26,7 +26,7 @@ A note on load: for **knowledge acquisition**, difficulty is the *enemy* — it 
 Treat these as a design checklist for any lesson, exercise, or explanation:
 
 1. **Multiple examples for abstract concepts.** Several varied examples let the learner strip the idea from the surface details, which drives recall and transfer. One example teaches the example; many teach the concept.
-2. **Varied explanations and analogies, aimed at the likely misconception.** Tune to the learner's prior knowledge and name the wrong mental model explicitly — the trap most learners fall into — rather than only stating the right one.
+2. **Varied explanations and analogies, aimed at the likely misconception.** Tune to the learner's prior knowledge and name the wrong mental model explicitly — something to consider: the mistake most learners make — rather than only stating the right one.
 3. **Frequent low-stakes retrieval checks.** Build in questions that make the learner recall. Use a **hinge question** that *gates* progression: if they can't recall the load-bearing idea, don't move on. Keep answer options matched in length and register so formatting never leaks the answer.
 4. **Gap diagnosis.** A wrong answer is data, not a failure. Read it for the misconception behind it and adapt what comes next. Record misconceptions so they steer future sessions.
 5. **Distributed (spaced) practice.** Re-surface earlier material on an expanding schedule rather than teaching-and-moving-on. Retrieval + spacing are the two highest-evidence techniques in the whole literature.
