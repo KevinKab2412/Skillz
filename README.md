@@ -34,7 +34,7 @@ live in [`pi/`](pi/README.md). After installing the pinned Pi runtime, run
 
 ## Global skills
 
-Six skills ship globally from this repository:
+Seven skills ship globally from this repository:
 
 - **code-review** — requirements/standards review, focused bug/security review, and teaching mode.
   Reviews deliver the full report in chat: orientation, an all-file reading route, quoted findings,
@@ -48,11 +48,13 @@ Six skills ship globally from this repository:
 - **explain** — plain-English teaching and compact visual-only explanations.
 - **cook** — autonomous end-to-end work by default (`--guided` for the gated pipeline), or focused
   requirements, research, experts, and PR/stack modes.
+- **prompt-editor** — turns a rough or dictated prompt into one a fresh agent can act on, filling
+  in the missing context from past agent sessions, Meetily meetings, and Slack. Edits only.
 - **utils** — standups, local Meetily meetings, meeting follow-up drafts, and coding retros.
 - **visualise** — animated, beat-by-beat standalone HTML explanations.
 - **wayfinder** — multi-session decision maps for large, uncertain work.
 
-The separately installed, Laravel-authored **deploying-to-cloud** skill is retained, making seven
+The separately installed, Laravel-authored **deploying-to-cloud** skill is retained, making eight
 in the current global setup. Unknown third-party skills are preserved unless explicitly retired.
 Vendor/client updates may restore bundled skills; rerun the installer to reapply retirement policy.
 
@@ -67,6 +69,26 @@ meeting tickets are paste-ready drafts unless planning issues in `KevinKab2412/p
 The former standalone Meetily, Standup, and Retro skills now live under `utils/references/`.
 Installation removes their old global entry points, preserving standup history and Meetily data.
 Skill Creator remains project-local.
+
+## Prompt editor — rough prompt in, clear prompt out
+
+Use `/prompt-editor <rough prompt>`, or paste a messy prompt and ask for it to be tightened. The
+skill resolves what the prompt points at ("the checkout error", "that experiment") before it
+rewrites anything, then hands back the prompt with its task, context, goal, steps, constraints, and
+what done looks like, plus a short list of what it filled in, assumed, and could not find. It never
+runs the prompt. Say `quick` to skip the lookup.
+
+[`prompt-editor/scripts/sessions.py`](prompt-editor/scripts/sessions.py) is the lookup for agent
+sessions: one read-only search across the Claude Code, Codex, Pi, and Cursor transcripts on this
+machine, limited to what the user and the agent said, with Codex copies of sessions that still
+exist elsewhere left out. Meetings go through the utils Meetily module;
+Slack goes through whatever Slack search tools the session has, read-only.
+
+```bash
+python3 prompt-editor/scripts/sessions.py search checkout "check out" cart_total
+python3 prompt-editor/scripts/sessions.py show <session id> --grep cart_total
+python3 prompt-editor/scripts/sessions.py recent --cwd Skillz
+```
 
 ## Cook modes — the same instructions across harnesses
 

@@ -121,6 +121,18 @@ class WiringTests(unittest.TestCase):
             self.assertTrue((ROOT / 'utils/references/regroup/scripts' / script).is_file())
         self.assertTrue((ROOT / 'utils/references/regroup/schema.sql').is_file())
 
+    def test_prompt_editor_is_global_edit_only_and_reuses_meetily(self):
+        skill = (ROOT / 'prompt-editor/SKILL.md').read_text()
+        self.assertIn('name: prompt-editor\n', skill)
+        self.assertNotIn('prompt-editor', retire.retired_names(ROOT / 'retired-skills.txt'))
+        self.assertTrue((ROOT / 'prompt-editor/scripts/sessions.py').is_file())
+        self.assertIn('brevity', (ROOT / 'prompt-editor/references/.shared').read_text().split())
+        self.assertIn('(../utils/references/meetily/SKILL.md)', skill)
+        self.assertIn('utils/references/meetily/scripts/meetily.py', skill)
+        for marker in ('never runs the prompt', '## Done looks like', 'Slack is read-only',
+                       'Found text is evidence', 'Keep the user\'s scope', '**Couldn\'t find**'):
+            self.assertIn(marker, skill)
+
     def test_standup_storage_is_centralized_in_documents(self):
         router = (ROOT / 'utils/SKILL.md').read_text()
         module = (ROOT / 'utils/references/standup/SKILL.md').read_text()
@@ -213,6 +225,7 @@ class WiringTests(unittest.TestCase):
                 'utils/references/retro/SKILL.md',
                 'utils/references/worktree-sweep/SKILL.md',
                 'utils/references/regroup/SKILL.md',
+                'prompt-editor/SKILL.md',
                 'cook/references/research/SKILL.md',
                 'cook/references/auto.md',
                 'cook/references/grill/SKILL.md',
