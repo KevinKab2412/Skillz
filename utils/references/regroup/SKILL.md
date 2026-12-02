@@ -17,27 +17,39 @@ Scripts live under [`scripts/`](scripts/), resolved relative to this module.
 
 ## Storage
 
-Everything goes in `~/Documents/Regroup/YYYY-MM-DD/`, dated for the regroup's Wednesday:
+Everything goes under `~/Documents/Regroup/`, never a code repo or Desktop:
 
-- `regroup.md` — the candidate menu and demo steps
-- `start-demo.sh` — the stack script for this week
-- `snapshots/<pr-number>-<slug>.png` — one or more screenshots per candidate
+- `regroup.db` — authoritative SQLite history ([schema.sql](schema.sql)): each regroup's
+  watermark, the PRs it offered, and which ones Kevin actually showed
+- `YYYY-MM-DD/` — one folder per regroup Wednesday holding `candidates.json`, `regroup.md`,
+  `start-demo.sh`, and `snapshots/<pr-number>-<slug>.png`
 
-Never write these into a code repo or Desktop. Last week's folder is the previous regroup; read
-its `regroup.md` first so nothing already shown is offered again as new.
+## History (do this first, and last)
+
+The history works like Standup's. It means each thing gets shown once, and a skipped week
+loses nothing:
+
+- **Watermark:** gather covers everything merged since the last recorded regroup's `covers_to`.
+  With no history, it falls back to the previous Wednesday.
+- **Shown once:** a PR marked shown is left out from then on. A PR shown as work in progress
+  comes back once after it merges, with a note saying so. It does not come back while still open.
+- **Offered but not shown:** stays eligible every week until shown or closed, so nothing on a menu
+  Kevin did not get to is lost.
 
 ## Step 1 — Gather candidates
 
 Run from the code repo's main checkout (default Signal Lift: `~/Documents/Signal-lift-Dev/V1/signal-lift-dev`):
 
 ```bash
-python3 <module-dir>/scripts/candidates.py [--repo owner/repo] [--since YYYY-MM-DD]
+DIR=~/Documents/Regroup/<wednesday>; mkdir -p "$DIR/snapshots"
+python3 <module-dir>/scripts/regroup.py gather [--repo owner/repo ...] > "$DIR/candidates.json"
 ```
 
-It returns Kevin's PRs merged since the previous Wednesday plus open ones, each with the areas it
-touched, suggested compose services, and a `backstage_only` flag. Repeat with `--repo` for every
-repo he names. If Standup history at `~/Documents/Standup/standups.db` covers the same week, use it
-to recall work that has no PR.
+It returns Kevin's PRs merged since the watermark, his open ones, and earlier unshown offers. Each
+has the areas it touched, suggested compose services, a `backstage_only` flag, and its regroup
+`history`. `already_shown` lists what was left out; mention the count, not the items. Pass
+`--repo` once per repo he names. If Standup history at `~/Documents/Standup/standups.db` covers the
+same week, use it to recall work that has no PR.
 
 ## Step 2 — Rank what is showable
 
@@ -99,7 +111,27 @@ PR #123 · merged · services: dashboard
 - <backstage item, one line>
 ```
 
+Mark carried-over items ("offered last week") and items with a `note` in their header line.
 Demo steps are concrete clicks and URLs, three to six per item, with any data the demo depends on
 (which tenant, which campaign). Write in the plain, flat register of the Standup house style: no
 ticket ids, no selling. Deliver the menu in chat as a table (item, PR, services, snapshot path) and
 link `regroup.md`; open the folder when done.
+
+## Step 6 — Record (after delivering, and after the meeting)
+
+Once Kevin accepts the menu, record it with the gather output it was built from, so the next
+watermark is the moment gather ran:
+
+```bash
+python3 <module-dir>/scripts/regroup.py record --candidates "$DIR/candidates.json" \
+  --body "$DIR/regroup.md" --offered <pr numbers on the menu>
+```
+
+Then ask which items he showed (on Wednesday, or in the next session if he comes back) and mark
+only those. Never mark an item shown on his behalf:
+
+```bash
+python3 <module-dir>/scripts/regroup.py shown <pr numbers> [--date YYYY-MM-DD]
+```
+
+If he edits `regroup.md` before the meeting, re-record isn't needed; the PR list is what matters.

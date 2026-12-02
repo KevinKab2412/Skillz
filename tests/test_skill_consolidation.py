@@ -117,8 +117,9 @@ class WiringTests(unittest.TestCase):
         self.assertIn('(references/worktree-sweep/SKILL.md)', router)
         self.assertTrue((ROOT / 'utils/references/worktree-sweep/scripts/sweep.py').is_file())
         self.assertIn('(references/regroup/SKILL.md)', router)
-        for script in ('candidates.py', 'demo-up.sh'):
+        for script in ('regroup.py', 'demo-up.sh'):
             self.assertTrue((ROOT / 'utils/references/regroup/scripts' / script).is_file())
+        self.assertTrue((ROOT / 'utils/references/regroup/schema.sql').is_file())
 
     def test_standup_storage_is_centralized_in_documents(self):
         router = (ROOT / 'utils/SKILL.md').read_text()
