@@ -28,8 +28,8 @@ a nod is cheap and understanding is not, ask them something back.
 - **Visual only** ("show me", "diagram this", a call tree or file layout) → read
   [the internal show-me module](references/show-me.md), produce the smallest grounded visual, and
   stop. Do not force the full teaching sequence or ask quiz questions for a diagram request.
-- **Explain / re-explain** → follow the teaching steps below; reuse the same visual module when
-  a shape is clearer than prose.
+- **Explain / re-explain** → follow the teaching steps below, opening with the 20% read in step 2;
+  reuse the same visual module when a shape is clearer than prose.
 
 For explicit expert questions or claims that need domain standards, read the shared
 [experts module](../cook/references/experts/SKILL.md) directly. Use the existing MCP tools and cite
@@ -49,7 +49,36 @@ simple explanation.
 When unsure which, ask one short question before launching. A crisp "explain X" beats a fluent
 answer to the wrong X.
 
-## 2. Explain it — to the intern
+## 2. First reply: the 20% read
+
+Open with a short orientation: the few ideas that explain most of the subject. The reader gets
+enough context to steer, and depth comes when they ask for it. This applies to a named subject and
+to a "you lost me" re-pitch alike.
+
+- **Pick the vital few.** Break the subject into its parts, then keep the two to four that explain
+  most of the rest. Test each part: "if they held only this, how much of the subject would make
+  sense?" Keep the ones that pass and drop the others for now.
+- **Order them.** Start with the premise they were missing. Each idea builds on the one before.
+- **Give one example or one small visual**, for the idea that carries the most weight.
+- **Say what you left out.** One line that names the parts you skipped (edge cases, history,
+  advanced options), so they know the map is bigger and what to ask for.
+- **End with one question and the way deeper.** Ask one probe from step 4, then name the parts they
+  can open next.
+
+Hold these back for later turns: the second example, the full tour of every part, and any
+misconception that does not change the vital few. If a likely wrong guess would make the 20% read
+itself misleading, head it off in one line.
+
+Every rule in step 3 still governs how you write the 20% read. The animation gate is unchanged: when
+it fires, the animated page carries the depth and the chat reply stays the short read.
+
+Inside code-review's explain mode the full explanation is the deliverable, so this first-reply limit
+does not apply there; follow code-review's explainer structure.
+
+## 3. Explain it — to the intern
+
+These rules shape every reply. In the first reply they apply to the vital few only; in later turns
+they apply to the part the reader asked to open.
 
 - **Lead with the why and the premise they were missing.** What question is this answering? How did
   we get to a place where this matters? The conclusion comes *after* the setup, never instead of it.
@@ -88,12 +117,12 @@ answer to the wrong X.
 - **Shorter *and* clearer.** Add the premise back and define the terms, *and* cut the fog. Clarity
   isn't fewer words or more words; it's the right words with nothing assumed.
 
-## 3. Then probe — check it landed
+## 4. Then probe — check it landed
 
 Explaining is half the job. The other half is finding out whether it actually stuck, and that only
 happens when *they* produce something, not when they nod.
 
-- After the explanation, ask **one or two** short questions that make them use the idea, not just
+- After the explanation, ask **one or two** short questions (one only after the 20% read) that make them use the idea, not just
   echo it: "so what would break if we dropped this?", "given that, what would you expect X to do?",
   "where else have you seen this shape?". Aim just past what you just said — a small reach, not a
   quiz on the definition. If you made an animation, one question can be the quiz hook `visualise`
