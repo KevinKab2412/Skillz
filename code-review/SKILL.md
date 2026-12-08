@@ -579,6 +579,8 @@ file (not just the diff hunk) so the numbers and the surrounding lines are right
 checked and observed, why it matters, the scoped collaborative request, and the observable outcome
 that would resolve it. Usually two to four short sentences suffice; small reproduction blocks are
 welcome when useful. Keep the user's conversational voice and use team comment signals when present.
+Frame the judgement and the ask softly ("i believe…", "what do you think of…?") while stating the
+evidence plainly and keeping the point unmistakable; section 4's soft-framing rule has the detail.
 Do not impose a label taxonomy, a one-line paragraph, or a particular implementation when only the
 outcome matters. Include enough evidence for the author to inspect it without local-only files.
 Separate genuine intent questions from confirmed defects. Avoid duplicating acknowledged comments;

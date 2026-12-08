@@ -76,7 +76,8 @@ evidence-first preference:
 
 - **Observation:** what I checked and what actually happened, with enough setup to understand it.
 - **Rationale:** the violated contract or concrete consequence, not just a restatement of the code.
-- **Request:** a collaborative, scoped adjustment: "can we…?" rather than blaming "you".
+- **Request:** a collaborative, scoped adjustment offered as a suggestion: "what do you think of…?",
+  "would it make sense to…?" or "could we…?" rather than blaming "you".
 - **Result:** the observable condition that would resolve the comment.
 
 Usually two to four short sentences are enough. Use paragraphs or a small reproduction block when
@@ -86,9 +87,18 @@ Use transformation verbs such as reject, preserve, remove, consolidate, or clari
 
 Make required action explicit. Follow the team's comment signals if they exist. Otherwise express
 "before merge", "nonblocking", or "question" naturally where needed; do not impose a new label
-system or put every kind of comment behind an ambiguous "what do you think?". The user's default
-voice is conversational, lowercase, with code identifiers in backticks and a space before ` ?`.
-Courtesy does not require pretending uncertainty about established evidence (sections 6.1–6.2).
+system. The user's default voice is conversational, lowercase, with code identifiers in backticks
+and a space before ` ?`.
+
+**Soft framing (the user's preference).** Couch conclusions and requests in the reviewer's own view
+so the author is invited to discuss rather than told: "i believe…", "i think…", "it looks to me
+like…", "i might be missing something, but…", "what do you think of…?", "would it make sense
+to…?". Hedge the judgement, not the evidence: state what was checked and observed plainly ("i
+traced…", "the test resumes from…"), then frame the consequence and the ask softly. The softening
+must not blur the point: the reader should still come away knowing the concern, why it matters, and
+what would resolve it, and a before-merge ask still says so ("before we publish" / "before merge").
+Use one or two softeners per comment; stacking them on every sentence reads as unsure (sections
+6.1–6.2).
 
 The evidence should be inspectable from the PR: include minimal steps, inputs, actual/expected
 results, or a small test excerpt. A local `/tmp` path or an uncommitted test name alone is not a
@@ -100,22 +110,23 @@ Ask the author to adjust the code, not to establish an executable fact the revie
 **Verified defect, controlled interleaving:**
 
 > i reopened and extended the plan during a controlled evaluation run, and the old postmortem still
-> saved. that leaves the reopened plan with an obsolete outcome and prevents a fresh evaluation
-> after its revised end date. can we discard results when the plan changes during evaluation, so
-> the reopened plan stays without a postmortem until its revised end date and can then be evaluated
-> afresh ?
+> saved. i believe that leaves the reopened plan with an obsolete outcome and blocks a fresh
+> evaluation after its revised end date. what do you think of discarding results when the plan
+> changes during evaluation, so the reopened plan stays without a postmortem until its revised end
+> date and can then be evaluated afresh ?
 
 **Code trace, not an execution claim:**
 
 > i traced `answer_check_in` through `_fill_unanswered`; unlike the dashboard path, it never checks
-> the end date (not reproduced locally). this allows the ordinary reply path to bypass the stated
-> scheduling rule. can we share that guard while preserving postmortem-note replies ?
+> the end date (not reproduced locally). i might be missing a guard elsewhere, but i think this lets
+> the ordinary reply path bypass the stated scheduling rule. would it make sense to share that guard
+> while preserving postmortem-note replies ?
 
 **Maintainability comparison:**
 
-> i compared both upload paths; storage and rollback repeat the same steps, so a change to failure
-> handling needs to stay aligned in two places. can we consolidate those steps in the existing
-> attachment service while keeping each owner's logging separate ?
+> i compared both upload paths; storage and rollback repeat the same steps, so i think a change to
+> failure handling would need to stay aligned in two places. what do you think of consolidating
+> those steps in the existing attachment service while keeping each owner's logging separate ?
 
 **Genuine intent question, not an alleged defect:**
 
