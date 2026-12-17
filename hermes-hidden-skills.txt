@@ -1,0 +1,4 @@
+# Installed skills that Hermes Agent should not see, one name per line.
+# install.sh adds these to `skills.disabled` in every Hermes profile; removing a name here
+# shows the skill again on the next install. Other tools are unaffected.
+utils

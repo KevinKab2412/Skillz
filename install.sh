@@ -5,7 +5,12 @@
 # installs orchestrator-only instruction modules to ~/.pi/agent/instructions/,
 # installs Pi extensions to ~/.pi/agent/extensions/, and symlinks skills into
 # ~/.claude/skills/ and ~/.codex/skills/ so those CLIs pick them up. Tool dirs
-# that don't exist on this machine are skipped silently.
+# that don't exist on this machine are skipped silently. Where Hermes Agent is
+# set up, its profiles are pointed at the same installed skills.
+#
+# This script only installs. To share a skill change with other systems, run
+# sync.sh: it collects edits made in installed copies, commits, pushes, and then
+# runs this script.
 #
 # Override the source-of-truth location with AGENTS_HOME if needed.
 set -euo pipefail
@@ -101,6 +106,19 @@ TOOL_DIRS=(
 # touching skills other tools install into the same shared ~/.agents/skills.
 MANIFEST="$AGENTS_DIR/.skillz-manifest"
 
+# Installing replaces every installed copy, so an edit made in place under
+# $AGENTS_DIR that the repo does not have yet would be lost. Stop and point at
+# sync.sh, which collects such edits first (and then sets this variable to
+# "collected"). Set it to "discard" to overwrite them on purpose.
+SYNC_HELPER="$SCRIPT_DIR/scripts/skill-sync.py"
+if [ -z "${SKILLZ_INSTALLED_EDITS:-}" ] && [ -f "$SYNC_HELPER" ]; then
+  if ! python3 "$SYNC_HELPER" pending --agents-dir "$AGENTS_DIR" --repo "$SCRIPT_DIR"; then
+    echo "install: the files above were edited in $AGENTS_DIR and the repo does not have those edits." >&2
+    echo "         Run $SCRIPT_DIR/sync.sh to keep them, or rerun with SKILLZ_INSTALLED_EDITS=discard to overwrite them." >&2
+    exit 1
+  fi
+fi
+
 installed=0
 linked=0
 pruned=0
@@ -195,6 +213,12 @@ fi
 # Record the skills we manage this run for the next run's prune pass.
 printf '%s' "$current_skills" | LC_ALL=C sort > "$MANIFEST"
 
+# Record what was installed, file by file, so sync.sh can later tell an edit made
+# in an installed copy from a change that arrived through the repo.
+if [ -f "$SYNC_HELPER" ]; then
+  python3 "$SYNC_HELPER" record --agents-dir "$AGENTS_DIR" --repo "$SCRIPT_DIR"
+fi
+
 instruction_count=0
 if [ -d "$SCRIPT_DIR/instructions" ]; then
   for instruction_file in "$SCRIPT_DIR"/instructions/*.md; do
@@ -217,6 +241,19 @@ fi
 
 # Regenerate ~/.agents/AGENTS.md with current skill listing
 AGENTS_MD="$AGENTS_HOME_DIR/AGENTS.md"
+# The checkout that the standing rules and the `skillz-sync` command point at. Run
+# from a linked git worktree, that is the main working tree (once it has sync.sh),
+# so neither names a directory that disappears with the branch.
+SKILLZ_HOME="$SCRIPT_DIR"
+if common_dir=$(git -C "$SCRIPT_DIR" rev-parse --path-format=absolute --git-common-dir 2>/dev/null) \
+  && [ "$(basename "$common_dir")" = ".git" ] && [ -f "$(dirname "$common_dir")/sync.sh" ]; then
+  SKILLZ_HOME="$(dirname "$common_dir")"
+fi
+# Written as ~/… when it sits under the home directory.
+case "$SKILLZ_HOME" in
+  "$HOME"/*) SKILLZ_CHECKOUT="~${SKILLZ_HOME#"$HOME"}" ;;
+  *) SKILLZ_CHECKOUT="$SKILLZ_HOME" ;;
+esac
 {
   cat << 'HEADER'
 # Global Agent Instructions
@@ -243,6 +280,16 @@ AGENTS_MD="$AGENTS_HOME_DIR/AGENTS.md"
   a `.tsx` or `.canvas.tsx` file alone is not a deliverable.
 - **Retired skills are listed in the Skillz repo's `retired-skills.txt`.** Do not reinstall them
   without explicit user approval; use the retained parent skill for merged functionality.
+HEADER
+  cat << SYNC_RULE
+- **After changing a skill, run the sync.** Edit a skill in the Skillz checkout (\`$SKILLZ_CHECKOUT\`)
+  or in place under \`~/.agents/skills/\`; an in-place edit needs no worktree. Then run
+  \`bash $SKILLZ_CHECKOUT/sync.sh -m "<what changed>"\`: it copies installed edits back into the
+  checkout, commits, pulls, pushes to the remote, reinstalls for every tool, and refreshes the Hermes
+  mirror. \`--dry-run\` previews it. The remote is public, so keep credentials, employer names and
+  private data out of skills. \`install.sh\` alone never pushes.
+SYNC_RULE
+  cat << 'HEADER'
 
 ## Writing Style
 
@@ -324,6 +371,20 @@ done
 CLAUDE_MD="$HOME/.claude/CLAUDE.md"
 ln -sf "$AGENTS_MD" "$CLAUDE_MD"
 echo "Symlinked: $CLAUDE_MD -> $AGENTS_MD"
+
+# Put the sync on PATH as `skillz-sync` where the user keeps personal commands.
+if [ -d "$HOME/.local/bin" ] && [ -f "$SKILLZ_HOME/sync.sh" ]; then
+  ln -sfn "$SKILLZ_HOME/sync.sh" "$HOME/.local/bin/skillz-sync"
+  echo "Symlinked: $HOME/.local/bin/skillz-sync -> $SKILLZ_HOME/sync.sh"
+fi
+
+# Point Hermes Agent, where it is set up, at the installed skills. A failure here
+# leaves the install itself intact.
+if [ -f "$SCRIPT_DIR/scripts/hermes-mirror.py" ]; then
+  python3 "$SCRIPT_DIR/scripts/hermes-mirror.py" --agents-dir "$AGENTS_DIR" \
+    --hidden "$SCRIPT_DIR/hermes-hidden-skills.txt" \
+    || echo "WARN: the Hermes mirror step reported a problem; the skills above are installed." >&2
+fi
 
 echo ""
 echo "Done. $installed skill(s) installed to $AGENTS_DIR."

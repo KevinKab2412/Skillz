@@ -11,6 +11,9 @@ cp -f "$repo_root/install.sh" "$fixture/install.sh"
 cp -f "$repo_root/retired-skills.txt" "$fixture/retired-skills.txt"
 mkdir -p "$fixture/scripts"
 cp -f "$repo_root/scripts/prune-retired-skills.py" "$fixture/scripts/prune-retired-skills.py"
+cp -f "$repo_root/scripts/skill-sync.py" "$fixture/scripts/skill-sync.py"
+cp -f "$repo_root/scripts/hermes-mirror.py" "$fixture/scripts/hermes-mirror.py"
+cp -f "$repo_root/hermes-hidden-skills.txt" "$fixture/hermes-hidden-skills.txt"
 cp -rf "$repo_root/shared" "$fixture/shared"
 for skill in cook code-review explain visualise utils; do
   cp -rf "$repo_root/$skill" "$fixture/$skill"
@@ -19,6 +22,7 @@ mkdir -p "$fixture/home/.claude" "$fixture/home/.codex/skills"
 
 run_install() {
   HOME="$fixture/home" \
+  HERMES_HOME="$fixture/home/.hermes" \
   AGENTS_HOME="$fixture/agents" \
   PI_HOME="$fixture/pi" \
   bash "$fixture/install.sh" >/dev/null

@@ -18,12 +18,57 @@ The installer:
 - removes explicitly retired global skills using [`retired-skills.txt`](retired-skills.txt), including
   nested synced imports and matching Codex system skills, with backups in `~/.agents/skill-backups/`;
 - removes synced duplicates when a canonical global skill exists;
-- installs instruction modules into `~/.pi/agent/instructions/`.
+- installs instruction modules into `~/.pi/agent/instructions/`;
+- records a hash of every installed file in `~/.agents/skills/.skillz-files`, and stops before
+  overwriting an installed copy that was edited in place (see the next section);
+- links `sync.sh` as `skillz-sync` in `~/.local/bin` when that directory exists;
+- points every Hermes Agent profile at `~/.agents/skills/` when Hermes is set up on the machine.
 
 Pi reads the shared global directory natively. `AGENTS_HOME` and `PI_HOME`
 override installation paths. The experimental agent-memory integration has been removed;
 installation does not install a memory service or require model-generated evaluation evidence.
 Reload or restart agents after syncing.
+
+## Share a skill change across systems
+
+```bash
+bash sync.sh -m "cook: tighten the review gate"   # or: skillz-sync -m "..."
+```
+
+Edit a skill here in the checkout, or in place under `~/.agents/skills/`, then run the sync. It:
+
+1. copies files edited under `~/.agents/skills/` back to where they came from in this checkout;
+   a file inside an injected shared module goes back to `shared/<module>/`;
+2. commits everything that changed here, after checking each top-level `SKILL.md` still has a
+   `name` and `description` and scanning the added lines for credential-shaped text;
+3. pulls the branch from `origin` with a rebase, so changes pushed from other systems come in;
+4. runs `install.sh`, which reinstalls for every tool and refreshes the Hermes mirror;
+5. pushes to `origin`.
+
+On another system, `bash sync.sh` (or `git pull` followed by `bash install.sh`) brings the change in.
+
+- `--dry-run` shows what would be collected and committed and changes nothing.
+- `--no-push` stops before the push; `--no-install` skips the reinstall.
+- A file changed both in its installed copy and in the checkout is a conflict: the sync names it,
+  copies nothing and pushes nothing. Make the two agree by hand, then run it again.
+- A file deleted from an installed copy stays in the repo; delete it here to remove it.
+- New top-level skills are created here in the checkout. Only skills this repo installed are
+  collected, so skills other tools place in `~/.agents/skills/` are never committed.
+- The remote is public. The credential scan is a backstop for obvious token shapes; keeping
+  credentials, employer names and private data out of skills remains the author's job.
+  `SKILLZ_SYNC_SKIP_SCAN=1` skips the scan after a false alarm.
+- `bash install.sh` refuses to run while installed copies hold edits the repo lacks. Run the sync to
+  keep them, or `SKILLZ_INSTALLED_EDITS=discard bash install.sh` to overwrite them.
+
+### Hermes Agent
+
+Hermes reads the installed skills in place: `scripts/hermes-mirror.py` adds `~/.agents/skills` to
+`skills.external_dirs` in every Hermes profile, through the `hermes config` command, and keeps
+whatever else is set. Nested modules such as `cook/references/grill` stay internal there too.
+Skill names listed in [`hermes-hidden-skills.txt`](hermes-hidden-skills.txt) are added to each
+profile's `skills.disabled`, so Hermes does not offer them; removing a name shows the skill again.
+A Hermes skill of the same name in `~/.hermes/skills/` takes precedence over the installed one, and
+the installer warns when it finds such a copy.
 
 ## Restore Pi on a new system
 
@@ -83,6 +128,10 @@ sessions: one read-only search across the Claude Code, Codex, Pi, and Cursor tra
 machine, limited to what the user and the agent said, with Codex copies of sessions that still
 exist elsewhere left out. Meetings go through the utils Meetily module;
 Slack goes through whatever Slack search tools the session has, read-only.
+
+In Hermes Agent none of those sources exist, so the skill follows
+[`prompt-editor/references/hermes-sources.md`](prompt-editor/references/hermes-sources.md) there:
+the conversation, Hermes's own session history, memory, and whatever the prompt names.
 
 ```bash
 python3 prompt-editor/scripts/sessions.py search checkout "check out" cart_total
@@ -166,7 +215,11 @@ it does not delete their standalone repositories or Skillz's project-local creat
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
 bash tests/test-install-prune.sh
+bash tests/test-sync.sh
 ```
+
+`tests/test-sync.sh` runs the sync against a throwaway home, a throwaway bare remote and a stand-in
+`hermes` command; it never touches the real remote or a real Hermes profile.
 
 Auto-mode interpretation cases live in `cook/evals/auto-mode.json`. The checked report records an
 observed instruction-interpretation evaluation, not task execution or cross-harness runtime coverage.
