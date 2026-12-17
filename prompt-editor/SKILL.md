@@ -46,6 +46,12 @@ If the user says `quick`, "just tidy it", or "no lookup", skip step 2 and edit f
 
 ## 2. Find the missing context
 
+**Use the sources this harness has.** The stages below are written for a coding-agent CLI on the
+user's machine. In Hermes Agent (the session has `session_search` and `skill_view`), read
+[`references/hermes-sources.md`](references/hermes-sources.md) and follow it in place of the
+*Agent sessions*, *Meetings* and *Slack* sections. In any harness, skip a source that is not there
+and name it under *Couldn't find*; never reach around it.
+
 Work in this order. Each stage gives the next one better words to search.
 
 1. **This conversation and the working directory.** They often say what "this" means right now.
